@@ -1,1 +1,412 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wenda Li</title>
+  <meta name="description" content="Wenda Li — M.S. student in ECE at the University of Michigan, working on representation learning in diffusion and generative models.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #1f2328;
+      --muted: #5b6470;
+      --accent: #00274c;      /* Michigan blue */
+      --accent-2: #b8860b;    /* muted maize for highlights */
+      --line: #e5e7eb;
+      --bg: #ffffff;
+      --tag-bg: #f3f4f6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #e6e6e6;
+        --muted: #a0a7b1;
+        --accent: #8fb8ff;
+        --accent-2: #f2c94c;
+        --line: #2d333b;
+        --bg: #0f1216;
+        --tag-bg: #1c2128;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 14px;
+    }
+    nav .inner {
+      max-width: 860px; margin: 0 auto; padding: 12px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    nav .brand { font-weight: 600; color: var(--text); }
+    nav .links { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav .links a { color: var(--muted); }
+    nav .links a:hover { color: var(--accent); text-decoration: none; }
+
+    main { max-width: 860px; margin: 0 auto; padding: 40px 24px 64px; }
+
+    .intro { display: flex; gap: 36px; align-items: flex-start; }
+    .photo {
+      flex: 0 0 180px; width: 180px; height: 180px;
+      border-radius: 12px; object-fit: cover;
+      background: var(--tag-bg);
+    }
+    .intro h1 {
+      margin: 0 0 4px; font-size: 34px; font-weight: 600; line-height: 1.2;
+    }
+    .intro .role {
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--muted); font-size: 15px; margin-bottom: 14px;
+    }
+    .intro p { margin: 0 0 12px; }
+    .contact {
+      display: flex; flex-wrap: wrap; gap: 8px 16px;
+      font-family: Inter, system-ui, sans-serif; font-size: 14px; margin-top: 14px;
+    }
+    .contact a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--text);
+    }
+    .contact a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .contact svg { width: 15px; height: 15px; fill: currentColor; }
+
+    .callout {
+      margin-top: 18px; padding: 12px 16px;
+      border-left: 3px solid var(--accent-2);
+      background: var(--tag-bg); border-radius: 0 8px 8px 0;
+      font-size: 16px;
+    }
+
+    section { margin-top: 44px; }
+    h2 {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+    }
+    h3 { font-size: 17px; font-weight: 600; margin: 0; }
+
+    .news { list-style: none; padding: 0; margin: 0; }
+    .news li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; margin-bottom: 8px; }
+    .news .date {
+      font-family: Inter, system-ui, sans-serif; font-size: 14px; color: var(--muted); padding-top: 2px;
+    }
+
+    .pub { margin-bottom: 22px; }
+    .pub .title { font-weight: 600; }
+    .pub .authors { color: var(--muted); }
+    .pub .authors .me { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .pub .venue { font-style: italic; }
+    .badge {
+      display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px;
+      font-family: Inter, system-ui, sans-serif; font-size: 12px; font-style: normal; font-weight: 600;
+      color: #fff; background: #c0392b; vertical-align: 1px;
+    }
+    .pub .links { font-family: Inter, system-ui, sans-serif; font-size: 13px; margin-top: 4px; }
+    .pub .links a {
+      display: inline-block; margin-right: 6px; padding: 1px 10px;
+      border: 1px solid var(--line); border-radius: 6px; color: var(--text);
+    }
+    .pub .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .pub .tldr { margin-top: 6px; font-size: 16px; }
+    .note { font-family: Inter, system-ui, sans-serif; font-size: 13px; color: var(--muted); }
+
+    .entry { margin-bottom: 20px; }
+    .entry .head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .entry .when { font-family: Inter, system-ui, sans-serif; font-size: 14px; color: var(--muted); white-space: nowrap; }
+    .entry .sub { color: var(--muted); }
+    .entry ul { margin: 6px 0 0; padding-left: 20px; }
+    .entry li { margin-bottom: 4px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span {
+      font-family: Inter, system-ui, sans-serif; font-size: 13px;
+      background: var(--tag-bg); padding: 2px 10px; border-radius: 6px;
+    }
+
+    footer {
+      max-width: 860px; margin: 0 auto; padding: 24px;
+      border-top: 1px solid var(--line);
+      font-family: Inter, system-ui, sans-serif; font-size: 13px; color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .intro { flex-direction: column; align-items: center; text-align: left; gap: 20px; }
+      .photo { width: 150px; height: 150px; flex-basis: auto; }
+      .news li { grid-template-columns: 1fr; gap: 0; }
+      nav .links { gap: 12px; }
+      nav .brand { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="brand">Wenda Li</span>
+    <div class="links">
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#research">Research</a>
+      <a href="#education">Education</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#service">Service</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===================== INTRO ===================== -->
+  <div class="intro">
+    <!-- Put a square photo at images/profile.jpg in the repo. If it is missing, initials are shown instead. -->
+    <img class="photo" src="images/profile.jpg" alt="Photo of Wenda Li"
+         onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 180 180%22><rect width=%22180%22 height=%22180%22 fill=%22%2300274c%22/><text x=%2290%22 y=%22108%22 font-family=%22Georgia,serif%22 font-size=%2264%22 fill=%22%23ffcb05%22 text-anchor=%22middle%22>WL</text></svg>';">
+    <div>
+      <h1>Wenda Li</h1>
+      <div class="role">M.S. Student, Electrical and Computer Engineering · University of Michigan</div>
+      <p>
+        I am an M.S. student in ECE at the <a href="https://umich.edu/">University of Michigan</a>, where I also
+        received my B.S.E. in Computer Science (minor in Mathematics). I work with
+        <a href="https://qingqu.engin.umich.edu/">Prof. Qing Qu</a> in the DeepThink Group.
+      </p>
+      <p>
+        My research focuses on <strong>representation learning in diffusion and generative models</strong>,
+        with an emphasis on understanding, intervening in, and transferring internal representations
+        to improve controllability, robustness, and real-world generalization.
+      </p>
+      <div class="contact">
+        <a href="mailto:wdli@umich.edu">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>
+          wdli@umich.edu</a>
+        <a href="https://scholar.google.com/citations?user=rJM629YAAAAJ">
+          <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.2V16c0 2.2 3 4 6.8 4s6.8-1.8 6.8-4v-3.8L12 16l-6.8-3.8z"/></svg>
+          Google Scholar</a>
+        <a href="https://github.com/liwd190019">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+          GitHub</a>
+        <a href="cv.pdf">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2.5L17.5 8H14V4.5zM8 13h8v2H8v-2zm0 4h8v2H8v-2zm0-8h4v2H8V9z"/></svg>
+          CV</a>
+        <!-- Add LinkedIn here once you have your own URL:
+        <a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a>
+        -->
+      </div>
+      <div class="callout">
+        I am applying to <strong>Ph.D. programs for Fall 2027</strong>. Feel free to reach out by email.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== NEWS ===================== -->
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="date">Nov 2026</span><span>Our paper <em>CFHA</em> on diffusion-based Sim2Real for UAV human detection was accepted to <strong>WACV 2027</strong>.</span></li>
+      <li><span class="date">Aug 2026</span><span>Started my M.S. in Electrical and Computer Engineering at the University of Michigan, and began grading for EECS 453 (Machine Learning).</span></li>
+      <li><span class="date">2026</span><span>Serving as a reviewer for ICLR 2027.</span></li>
+      <li><span class="date">Sep 2025</span><span><em>Shallow Diffuse</em> was accepted to <strong>NeurIPS 2025</strong> as a <strong>Spotlight</strong>.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===================== PUBLICATIONS ===================== -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <p class="note">* denotes equal contribution</p>
+
+    <div class="pub">
+      <div class="title">Shallow Diffuse: Robust and Invisible Watermarking through Low-Dimensional Subspaces in Diffusion Models</div>
+      <div class="authors"><span class="me">Wenda Li</span>*, Huijie Zhang*, Qing Qu</div>
+      <div><span class="venue">Conference on Neural Information Processing Systems (NeurIPS), 2025</span><span class="badge">Spotlight</span></div>
+      <div class="links">
+        <a href="https://arxiv.org/abs/2410.21088">arXiv</a>
+        <!-- <a href="https://github.com/...">Code</a> -->
+      </div>
+      <div class="tldr">We show that the diffusion denoiser at intermediate timesteps acts on a low-dimensional subspace, and embed the watermark mostly in its null space. This separates watermarking from generation, giving watermarks that are nearly invisible, consistent with the original image, and robust to attacks.</div>
+    </div>
+
+    <div class="pub">
+      <div class="title">Coarse-to-Fine Hierarchical Alignment for UAV-based Human Detection using Diffusion Models</div>
+      <div class="authors"><span class="me">Wenda Li</span>*, Meng Wu*, Sungmin Eum, Heesung Kwon, Qing Qu</div>
+      <div><span class="venue">IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2027</span></div>
+      <div class="links">
+        <a href="https://arxiv.org/abs/2512.13869">arXiv</a>
+        <!-- <a href="https://github.com/...">Code</a> -->
+      </div>
+      <div class="tldr">CFHA is a three-stage diffusion framework that transforms synthetic UAV images toward the real domain while preserving their original labels, narrowing the Sim2Real gap and improving detection accuracy on public UAV benchmarks.</div>
+    </div>
+  </section>
+
+  <!-- ===================== RESEARCH ===================== -->
+  <section id="research">
+    <h2>Research Experience</h2>
+
+    <div class="entry">
+      <div class="head">
+        <h3>Robust and Invisible Watermarking in Diffusion Models</h3>
+        <span class="when">Jun 2024 – Oct 2024</span>
+      </div>
+      <div class="sub">Advisor: <a href="https://qingqu.engin.umich.edu/">Prof. Qing Qu</a> · Led to <a href="#publications">Shallow Diffuse (NeurIPS 2025 Spotlight)</a></div>
+      <ul>
+        <li>Designed a watermarking framework that embeds signals into low-dimensional subspaces of diffusion models, enabling imperceptible yet detectable watermarks.</li>
+        <li>Analyzed robustness under common image corruptions (noise, blur, resizing) and diffusion inversion with DDIM-based forward and reverse processes.</li>
+        <li>Built end-to-end embedding and detection pipelines and evaluated them at scale on GPU clusters.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="head">
+        <h3>Diffusion-based Domain Adaptation for UAV Human Detection</h3>
+        <span class="when">Jun 2025 – Sep 2025</span>
+      </div>
+      <div class="sub">Advisor: <a href="https://qingqu.engin.umich.edu/">Prof. Qing Qu</a> · Led to <a href="#publications">CFHA (WACV 2027)</a></div>
+      <ul>
+        <li>Used diffusion-based image translation to reduce synthetic-to-real domain gaps in UAV-based human detection.</li>
+        <li>Built pipelines for synthetic data generation, filtering, and cross-domain training.</li>
+        <li>Evaluated cross-domain detection with YOLO-based detectors and standard detection metrics.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="head">
+        <h3>Diffusion Bridges and SDE Modeling</h3>
+        <span class="when">Winter 2025</span>
+      </div>
+      <div class="sub"><a href="https://drive.google.com/file/d/1KGgXzB7Pjf-nCFR-DzdtKWE67XwyjiJ0/view?usp=sharing">Report</a></div>
+      <ul>
+        <li>Studied the diffusion bridge problem of transporting probability distributions with stochastic and deterministic dynamics.</li>
+        <li>Developed a unified view in which flow matching and Schrödinger bridge matching are special cases of a single SDE drift-regression objective.</li>
+        <li>Analyzed forward and reverse SDE formulations and their links to stochastic optimal control and KL-projection algorithms.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="head">
+        <h3>Causal Debiasing in Recommendation Systems</h3>
+        <span class="when">Fall 2024</span>
+      </div>
+      <div class="sub">Advisor: <a href="https://mymakar.github.io/">Prof. Maggie Makar</a> ·
+        <a href="https://drive.google.com/file/d/1saBDS27o8rqnCSVdwEWBr_-zfCwsn4O9/view?usp=sharing">Report</a> ·
+        <a href="https://github.com/finnroblin/causality-final">Code</a></div>
+      <ul>
+        <li>Modeled recommendation exposure as a causal treatment and user feedback as potential outcomes.</li>
+        <li>Analyzed inverse propensity scoring and doubly robust estimators, identifying bias from hidden confounders.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== EDUCATION ===================== -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="head">
+        <h3>University of Michigan, Ann Arbor</h3>
+        <span class="when">Aug 2026 – May 2027 (expected)</span>
+      </div>
+      <div class="sub">M.S. in Electrical and Computer Engineering</div>
+    </div>
+    <div class="entry">
+      <div class="head">
+        <h3>University of Michigan, Ann Arbor</h3>
+        <span class="when">Aug 2023 – May 2026</span>
+      </div>
+      <div class="sub">B.S.E. in Computer Science, Minor in Mathematics · University Honors (2023, 2024)</div>
+    </div>
+    <div class="entry">
+      <div class="head">
+        <h3>Shanghai Jiao Tong University (UM-SJTU Joint Institute)</h3>
+        <span class="when">2021 – 2023</span>
+      </div>
+      <div class="sub">Electrical and Computer Engineering · Undergraduate Excellent Scholarship (2022, 2023)</div>
+    </div>
+
+    <h3 style="margin:20px 0 8px;font-size:15px;">Selected Graduate Coursework</h3>
+    <div class="tags">
+      <span>Machine Learning Theory (A+)</span>
+      <span>Signal Processing in Machine Learning (A+)</span>
+      <span>Causality and Machine Learning (A)</span>
+      <span>Advanced Artificial Intelligence (A)</span>
+      <span>Applied Stochastic Processes (A)</span>
+      <span>Introduction to SDEs (A)</span>
+      <span>Combinatorics Theory (A+)</span>
+    </div>
+  </section>
+
+  <!-- ===================== TEACHING ===================== -->
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <div class="entry">
+      <div class="head">
+        <h3>Grader, EECS 453: Principles of Machine Learning</h3>
+        <span class="when">Fall 2026</span>
+      </div>
+      <div class="sub">University of Michigan · Instructor: Prof. Qing Qu</div>
+    </div>
+    <div class="entry">
+      <div class="head">
+        <h3>Student Tutor</h3>
+        <span class="when">Fall 2024</span>
+      </div>
+      <div class="sub">University of Michigan</div>
+    </div>
+    <div class="entry">
+      <div class="head">
+        <h3>Teaching Assistant, Chemistry Experiment</h3>
+        <span class="when">Summer 2021</span>
+      </div>
+      <div class="sub">Shanghai Jiao Tong University</div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICE & AWARDS ===================== -->
+  <section id="service">
+    <h2>Service &amp; Awards</h2>
+    <div class="entry">
+      <h3>Reviewer</h3>
+      <div class="sub">Conferences: ICLR 2025–2027, NeurIPS, CPAL 2025, ACL ARR<br>
+        Workshops: SafeGenAI @ NeurIPS 2024, Bi-Align @ ICLR 2025, SCI-FM @ ICLR 2025</div>
+    </div>
+    <div class="entry">
+      <h3>Honors</h3>
+      <ul>
+        <li>University Honors, University of Michigan (2023, 2024)</li>
+        <li>Undergraduate Excellent Scholarship, UM-SJTU Joint Institute (2022, 2023)</li>
+        <li>Second Prize (national rank #2 among university teams), CCF Parallel Application Challenge</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <h3>Skills</h3>
+      <div class="tags">
+        <span>PyTorch</span><span>Diffusers</span><span>Stable Diffusion</span><span>ControlNet</span>
+        <span>CLIP</span><span>HuggingFace</span><span>YOLO</span><span>Python</span><span>C/C++</span>
+        <span>CUDA</span><span>MPI / OpenMP</span><span>HPC clusters</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Wenda Li · Last updated December 2026
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+</body>
+</html>
